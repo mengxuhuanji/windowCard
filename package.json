@@ -1,0 +1,16 @@
+{
+  "name": "window-card",
+  "version": "1.0.0",
+  "description": "A small, elegant desktop quote card.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  },
+  "dependencies": {
+    "koffi": "^3.5.0"
+  }
+}

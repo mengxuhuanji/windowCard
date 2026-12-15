@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: blob: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+		<title>Window Card</title>
+		<link rel="stylesheet" href="./style.css" />
+	</head>
+	<body>
+		<main id="card" role="group" aria-label="桌面卡片">
+			<div class="bg-base" aria-hidden="true"></div>
+			<img class="bg" id="bgA" alt="" draggable="false" />
+			<img class="bg" id="bgB" alt="" draggable="false" />
+			<div class="scrim" aria-hidden="true"></div>
+			<div class="grain" aria-hidden="true"></div>
+
+			<div class="ornament" aria-hidden="true">
+				<span class="ornament-diamond"></span>
+				<span class="ornament-line"></span>
+				<span class="ornament-dot"></span>
+			</div>
+
+			<section class="content">
+				<!-- <span class="mark" aria-hidden="true">“</span> -->
+				<div class="text-box" id="textBox" aria-live="polite">
+					<h1 class="quote" id="quote"></h1>
+					<div class="sub-row" id="subRow" hidden>
+						<span class="sub-line" aria-hidden="true"></span>
+						<p class="sub" id="sub"></p>
+					</div>
+				</div>
+			</section>
+
+			<div class="toast" id="toast" role="status" aria-live="polite"></div>
+		</main>
+
+		<script src="./renderer.js"></script>
+	</body>
+</html>
