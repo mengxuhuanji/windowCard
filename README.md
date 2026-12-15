@@ -1,6 +1,6 @@
 # Window Card · 桌面卡片
 
-把一句话放在桌面上的横向小卡片（身份证比例 428 × 270）。没有按钮、不会置顶、不会挡住 VS Code 或浏览器。
+把一句话放在桌面上的横向小卡片（比例 428 × 270）。没有按钮、不会置顶、只待在桌面层、不会遮挡任何其他应用窗口。
 
 ## 启动与退出
 
@@ -17,11 +17,11 @@
 
 ```js
 module.exports = [
-  {
-    text: '正因为生来什么都没有，因此我们能拥有一切', // 必填：主文字，想手动换行可以写 \n
-    subText: 'No Game No Life',                      // 可选：小字
-    background: './src/images/NoGameNoLeft.jpg',     // 可选：背景图
-  },
+	{
+		text: "正因为生来什么都没有，因此我们能拥有一切", // 必填：主文字，想手动换行可以写 \n
+		subText: "No Game No Life", // 可选：小字
+		background: "./src/images/NoGameNoLeft.jpg", // 可选：背景图
+	},
 ];
 ```
 
@@ -40,11 +40,11 @@ module.exports = [
 
 ```js
 module.exports = {
-  interval: 10000,
-  cards: [
-    { text: '第一张', subText: 'One', background: './src/images/a.jpg' },
-    { text: '第二张', background: './src/images/b.jpg' },
-  ],
+	interval: 10000,
+	cards: [
+		{ text: "第一张", subText: "One", background: "./src/images/a.jpg" },
+		{ text: "第二张", background: "./src/images/b.jpg" },
+	],
 };
 ```
 
@@ -83,11 +83,11 @@ windowCard/
 ├─ config.js             卡片内容（文字 / 小字 / 背景图）
 ├─ main.js               Electron 主进程：窗口、桌面嵌入、托盘、拖拽、热更新
 ├─ src/
+│  ├─ images/            背景图（NoGameNoLeft.jpg 及以后新增的图片）
 │  ├─ index.html         卡片页面结构
 │  ├─ style.css          卡片样式
 │  ├─ renderer.js        文本、背景淡入淡出与自动轮播
-│  ├─ preload.js         安全桥接
-│  └─ images/            你的背景图（NoGameNoLeft.jpg）
+│  └─ preload.js         安全桥接
 ├─ assets/
 │  └─ tray.ico           托盘图标 / 快捷方式图标
 ├─ scripts/make-assets.py  生成托盘图标的脚本（可选）

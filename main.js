@@ -11,6 +11,7 @@ const { pathToFileURL } = require('node:url');
 const ROOT = __dirname;
 const CONFIG_PATH = path.join(ROOT, 'config.js');
 const ASSETS_DIR = path.join(ROOT, 'assets');
+const IMAGES_DIR = path.join(ROOT, 'src', 'images'); // background images
 const TRAY_ICON = path.join(ASSETS_DIR, 'tray.ico');
 const STATE_PATH = path.join(app.getPath('userData'), 'state.json');
 
@@ -270,15 +271,15 @@ function watchSources() {
     if (curr.mtimeMs !== prev.mtimeMs || curr.size !== prev.size) scheduleReload();
   });
 
-  // assets/ so replacing or adding a background image refreshes the card
+  // src/images/ so replacing or adding a background image refreshes the card
   try {
-    fs.watch(ASSETS_DIR, { persistent: false }, (_event, filename) => {
+    fs.watch(IMAGES_DIR, { persistent: false, recursive: true }, (_event, filename) => {
       if (!filename || /\.(png|jpe?g|webp|gif|svg|avif|bmp)$/i.test(String(filename))) {
         scheduleReload();
       }
     });
   } catch (err) {
-    console.warn('[window-card] 无法监听 assets 目录:', err.message);
+    console.warn('[window-card] 无法监听 src/images 目录:', err.message);
   }
 }
 
